@@ -11,7 +11,6 @@ function RequestForm() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
-  const [devToken, setDevToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -19,9 +18,8 @@ function RequestForm() {
     setError(null);
     setLoading(true);
     try {
-      const result = await requestPasswordReset(email);
+      await requestPasswordReset(email);
       setSent(true);
-      if (result.devToken) setDevToken(result.devToken);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send reset link");
     } finally {
@@ -56,31 +54,10 @@ function RequestForm() {
       )}
 
       {sent && (
-        <>
-          <p className="form-success">
-            If an account exists for <strong>{email}</strong>, a reset link will
-            arrive shortly.
-          </p>
-
-          {devToken && (
-            <div className="form-hint">
-              <strong>Dev mode:</strong> Resend isn&apos;t delivering emails yet.
-              Click to test the reset form now:
-              <br />
-              <Link
-                href={`/forgot-password?token=${encodeURIComponent(devToken)}`}
-                style={{
-                  display: "inline-block",
-                  marginTop: 8,
-                  color: "var(--color-primary)",
-                  fontWeight: 700,
-                }}
-              >
-                → Continue to password reset
-              </Link>
-            </div>
-          )}
-        </>
+        <p className="form-success">
+          If an account exists for <strong>{email}</strong>, a reset link will
+          arrive shortly.
+        </p>
       )}
 
       <p className="form-footer">

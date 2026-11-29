@@ -1,8 +1,11 @@
-// src/modules/identity/service.ts
+﻿// src/modules/identity/service.ts
 import { db } from "../../shared/db.js";
 import { hashPassword, verifyPassword } from "../../shared/auth/password.js";
 import { signToken, type JwtPayload } from "../../shared/auth/jwt.js";
 import { AppError } from "../../shared/errors.js";
+import { env } from "../../shared/env.js";
+import { logger } from "../../shared/logger.js";
+import { sendEmail } from "../../shared/mail.js";
 import type { RegisterInput, LoginInput, UpdateProfileInput, UpdatePasswordInput } from "./schema.js";
 
 export type PublicUser = {
@@ -65,6 +68,7 @@ export async function register(input: RegisterInput): Promise<{
       phone: input.phone ?? null,
       image: input.image ?? null,
       role: "CUSTOMER",
+      emailVerified: new Date(),
     },
     select: {
       id: true,
@@ -77,6 +81,22 @@ export async function register(input: RegisterInput): Promise<{
       createdAt: true,
     },
   });
+
+  const html =
+    '<div style="font-family: system-ui, sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px;">' +
+    '<h2>Welcome to Ted-Nomex' + (created.name ? ', ' + created.name : '') + '!</h2>' +
+    '<p>Your account is ready. You can now browse, place orders, and manage your projects.</p>' +
+    '</div>';
+
+  try {
+    await sendEmail({
+      to: created.email,
+      subject: "Welcome to Ted-Nomex",
+      html,
+    });
+  } catch (e) {
+    logger.error("Failed to send welcome email", e);
+  }
 
   const payload: JwtPayload = {
     userId: created.id,
@@ -149,8 +169,6 @@ export async function getSessionUser(userId: string): Promise<PublicUser> {
   return toPublic(found);
 }
 
-// ── Update profile ────────────────────────────────────
-
 export async function updateProfile(
   userId: string,
   input: UpdateProfileInput,
@@ -215,8 +233,6 @@ export async function updatePassword(
   await db.user.update({ where: { id: userId }, data: { passwordHash: newHash } });
 }
 
-// ── Admin: user management ────────────────────────────
-
 export type AdminUserRow = {
   id: string;
   name: string | null;
@@ -278,16 +294,14 @@ export async function adminDeleteUser(
     throw new AppError("User not found", 404, "USER_NOT_FOUND");
   }
   if (target.deletedAt) {
-    // Already deleted — treat as success
     return;
   }
 
-  // Soft-delete the same way the self-service flow does
   await db.user.update({
     where: { id: targetUserId },
     data: {
       deletedAt: new Date(),
-      email: `deleted-${targetUserId}@ted-nomex.invalid`,
+      email: "deleted-" + targetUserId + "@ted-nomex.invalid",
       name: "Deleted User",
       phone: null,
       image: null,

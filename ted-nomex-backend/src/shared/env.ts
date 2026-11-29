@@ -7,7 +7,9 @@ config({ path: ".env.local" });
 config({ path: ".env" });
 
 const schema = z.object({
-  NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+  NODE_ENV: z
+    .enum(["development", "production", "test"])
+    .default("development"),
   PORT: z.coerce.number().default(4000),
 
   DATABASE_URL: z.string().url(),
@@ -30,6 +32,9 @@ const schema = z.object({
 
   FRONTEND_URL: z.string().url().default("http://localhost:3000"),
   BACKEND_URL: z.string().url().default("http://localhost:4000"),
+
+  APPS_SCRIPT_URL: z.string().url().optional(),
+  APPS_SCRIPT_TOKEN: z.string().optional(),
 });
 
 const parsed = schema.safeParse(process.env);

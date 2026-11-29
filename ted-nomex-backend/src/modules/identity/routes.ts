@@ -307,3 +307,71 @@ identityRoutes.post("/reset-password", async (req, res, next) => {
     next(err);
   }
 });
+
+// ── Email verification ────────────────────────────────────────────
+
+identityRoutes.get("/verify-email", async (req, res, next) => {
+  try {
+    const token = String(req.query.token ?? "");
+    if (!token) throw new AppError("Missing token", 400, "MISSING_TOKEN");
+
+    const user = await db.user.findFirst({
+      where: { emailVerificationToken: token },
+      select: { id: true, emailVerificationExpiry: true },
+    });
+
+    if (!user) throw new AppError("Invalid token", 400, "INVALID_TOKEN");
+    if (user.emailVerificationExpiry && user.emailVerificationExpiry < new Date()) {
+      throw new AppError("Token expired", 400, "TOKEN_EXPIRED");
+    }
+
+    await db.user.update({
+      where: { id: user.id },
+      data: {
+        emailVerified: new Date(),
+        emailVerificationToken: null,
+        emailVerificationExpiry: null,
+      },
+    });
+
+    res.redirect(`${env.FRONTEND_URL}/login?verified=1`);
+  } catch (err) {
+    next(err);
+  }
+});
+
+identityRoutes.post("/resend-verification", requireAuth, async (req, res, next) => {
+  try {
+    if (!req.user) throw new AppError("Not authenticated", 401);
+    const cryptoMod = await import("crypto");
+    const { sendEmail } = await import("../../shared/mail.js");
+
+    const u = await db.user.findUnique({ where: { id: req.user.userId } });
+    if (!u) throw new AppError("User not found", 404);
+    if (u.emailVerified) return res.json({ ok: true, alreadyVerified: true });
+
+    const verifyToken = cryptoMod.randomBytes(32).toString("hex");
+    await db.user.update({
+      where: { id: u.id },
+      data: {
+        emailVerificationToken: verifyToken,
+        emailVerificationExpiry: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      },
+    });
+
+    const url = `${env.FRONTEND_URL}/verify-email?token=${verifyToken}`;
+    await sendEmail({
+      to: u.email,
+      subject: "Verify your Ted-Nomex email",
+      html: `<p>Click to verify: <a href="${url}">${url}</a></p>`,
+    });
+
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ══════════════════════════════════════════════════════════════════
+// PASSWORD RESET
+// ══════════════════════════════════════════════════════════════════

@@ -21,6 +21,8 @@ model User {
 
   @@index([role])
   @@index([emailVerified])
+  emailVerificationToken   String?
+  emailVerificationExpiry  DateTime?
 }
 
 enum Role {
