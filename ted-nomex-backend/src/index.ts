@@ -3,7 +3,7 @@ import { createApp } from "./server.js";
 import { env } from "./shared/env.js";
 import { logger } from "./shared/logger.js";
 import { db, pingDatabase } from "./shared/db.js";
-
+  
 async function main() {
   const app = createApp();
 

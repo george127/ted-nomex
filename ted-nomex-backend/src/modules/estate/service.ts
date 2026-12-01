@@ -1,7 +1,8 @@
-// src/modules/estate/service.ts
+﻿// src/modules/estate/service.ts
 import { db } from "../../shared/db.js";
 import { AppError } from "../../shared/errors.js";
 import type { CreatePropertyInput, UpdatePropertyInput, ListPropertiesQuery } from "./schema.js";
+import { geocodeLocation } from "./geocode.js";
 
 export async function listProperties(query: ListPropertiesQuery) {
   const where: Record<string, unknown> = {};
@@ -62,13 +63,44 @@ export async function getPropertyByIdAdmin(id: string) {
 }
 
 export async function createProperty(input: CreatePropertyInput) {
-  return db.property.create({ data: input });
+  let { latitude, longitude } = input;
+
+  if ((latitude == null || longitude == null) && input.location) {
+    const coords = await geocodeLocation(input.location);
+    if (coords) {
+      latitude = coords.latitude;
+      longitude = coords.longitude;
+    }
+  }
+
+  return db.property.create({
+    data: { ...input, latitude: latitude ?? null, longitude: longitude ?? null },
+  });
 }
 
 export async function updateProperty(id: string, input: UpdatePropertyInput) {
   const existing = await db.property.findUnique({ where: { id } });
   if (!existing) throw new AppError("Property not found", 404, "NOT_FOUND");
-  return db.property.update({ where: { id }, data: input });
+
+  let { latitude, longitude } = input;
+
+  const locationChanged = input.location && input.location !== existing.location;
+  if (locationChanged && latitude == null && longitude == null) {
+    const coords = await geocodeLocation(input.location!);
+    if (coords) {
+      latitude = coords.latitude;
+      longitude = coords.longitude;
+    }
+  }
+
+  return db.property.update({
+    where: { id },
+    data: {
+      ...input,
+      latitude: latitude ?? existing.latitude,
+      longitude: longitude ?? existing.longitude,
+    },
+  });
 }
 
 export async function deleteProperty(id: string) {

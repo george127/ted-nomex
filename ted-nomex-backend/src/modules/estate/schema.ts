@@ -1,4 +1,4 @@
-// src/modules/estate/schema.ts
+﻿// src/modules/estate/schema.ts
 import { z } from "zod";
 
 const arrayOfStrings = z
@@ -13,6 +13,8 @@ export const createPropertySchema = z.object({
   currency: z.string().trim().default("GHS"),
   status: z.enum(["For Rent", "For Sale"]),
   location: z.string().trim().min(2).max(120),
+  latitude: z.coerce.number().min(-90).max(90).optional().nullable(),
+  longitude: z.coerce.number().min(-180).max(180).optional().nullable(),
   type: z.string().trim().min(2).max(80),
   style: z.string().trim().max(80).nullable().optional(),
   rooms: z.coerce.number().int().min(0),

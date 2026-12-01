@@ -8,6 +8,8 @@ model Property {
   currency    String   @default("GHS")
   status      String
   location    String
+  latitude    Float?
+  longitude   Float?
   type        String
   style       String?
   rooms       Int

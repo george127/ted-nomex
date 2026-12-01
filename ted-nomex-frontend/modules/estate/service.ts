@@ -1,4 +1,4 @@
-﻿// modules/estate/service.ts
+// modules/estate/service.ts
 import { apiFetch } from "@/lib/api-client";
 
 export type PropertyStatus = "For Rent" | "For Sale";
@@ -11,6 +11,8 @@ export type Property = {
   currency: string;
   status: PropertyStatus;
   location: string;
+  latitude: number | null;
+  longitude: number | null;
   type: string;
   style: string | null;
   rooms: number;
@@ -66,7 +68,10 @@ export async function getPropertyById(id: string): Promise<Property> {
 
 export type PropertyInput = {
   title: string; description: string; price: number; currency: string;
-  status: PropertyStatus; location: string; type: string; style: string | null;
+  status: PropertyStatus; location: string;
+  latitude?: number | null;
+  longitude?: number | null;
+type: string; style: string | null;
   rooms: number; bedrooms: number; bathrooms: number; parking: number; area: number;
   images: string[]; amenities: string[]; options: string[]; published: boolean;
 };

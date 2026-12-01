@@ -1132,3 +1132,91 @@
   .estate-detail-card-price { font-size: 26px; }
   .estate-detail-card-meta { grid-template-columns: 1fr; }
 }
+/* GALLERY + MAP */
+.estate-gallery { margin-bottom: 0; }
+.estate-gallery-main {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-gray-border);
+  box-shadow: 0 24px 60px -20px rgba(9, 28, 19, 0.15);
+}
+.estate-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.estate-gallery-thumb {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 68px;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  background-color: var(--color-gray-border);
+  transition: border-color 200ms, transform 200ms;
+}
+.estate-gallery-thumb:hover { transform: translateY(-1px); }
+.estate-gallery-thumb.active { border-color: var(--color-accent); }
+
+.estate-gallery-empty {
+  padding: 80px 24px;
+  text-align: center;
+  background: var(--color-white);
+  border: 1px dashed var(--color-gray-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-gray-mid);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.estate-gallery-empty .material-symbols-outlined { font-size: 48px; opacity: 0.4; }
+
+.estate-map {
+  height: 340px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-top: 20px;
+  position: relative;
+  z-index: 0;
+}
+.estate-map-loading,
+.estate-map-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--color-gray-light);
+  color: var(--color-gray-mid);
+}
+.estate-map-empty .material-symbols-outlined { font-size: 40px; opacity: 0.4; }
+
+.pc-image-count {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2;
+  background: rgba(9, 28, 19, 0.78);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(4px);
+}
+
+@media (max-width: 767px) {
+  .estate-map { height: 260px; }
+  .estate-gallery-thumb { flex: 0 0 72px; width: 72px; height: 54px; }
+}
