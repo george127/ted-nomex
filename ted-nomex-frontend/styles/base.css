@@ -557,3 +557,72 @@ p {
   background: var(--color-primary);
   color: var(--color-white);
 }
+
+
+/* Global overflow guard — added by fix-overflow.ps1 */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+
+/* ==========================================================================
+   OVERFLOW SAFETY NET — added by find-overflow.ps1
+   ========================================================================== */
+
+/* Grid/flex children default to min-width:auto which causes overflow
+   when their content is wider than the track. Force them to shrink. */
+.estate-detail-layout > *,
+.estate-body .layout > *,
+.cart-layout > *,
+.checkout-layout > *,
+.contact-layout > *,
+.cost-layout > *,
+.legal-layout > *,
+.dashboard-shell > *,
+.admin-shell > *,
+.hero-grid > *,
+.about-hero-inner > *,
+.about-story-inner > * {
+  min-width: 0;
+}
+
+/* Tables and iframes must not exceed their container */
+.admin-table-wrap,
+table,
+iframe,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* Long unbreakable strings (URLs, code) must wrap */
+.admin-table code,
+.estate-detail-desc,
+.checkout-summary-name,
+.cart-item-name {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Hide decorative orbs that use negative offsets on tablets */
+@media (max-width: 767px) {
+  .hero-shape-1,
+  .hero-shape-2,
+  .hero-shape-3 {
+    display: none !important;
+  }
+  .hero-home,
+  .hero-bg-stack {
+    overflow: hidden !important;
+  }
+  .about-hero-float,
+  .about-story-quote {
+    display: none !important;
+  }
+}
+
+/* Last-resort page guard */
+html, body {
+  overflow-x: hidden;
+}

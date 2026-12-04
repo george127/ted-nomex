@@ -603,176 +603,186 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE — desktop → laptop → tablet → phone
    ========================================================================== */
+
+/* ---------- 1199px : laptop ---------- */
 @media (max-width: 1199px) {
+  /* Desktop nav links → hamburger */
   .nav .container .links-container .items-container {
     display: none;
   }
-
   .nav .container .links-container .icons-container #DropDow {
     display: flex;
   }
 
-  .nav .search-panel {
-    right: 100px;
+  /* Tighten link padding, calculator button */
+  .nav .container .links-container .calculator-container {
+    padding: 12px 18px;
+    font-size: 11px;
+    margin-left: 6px;
   }
+  .nav .container .links-container .icons-container .icon {
+    padding: 18px 12px;
+  }
+
+  .nav .search-panel { right: 80px; }
 }
 
-@media (max-width: 767px) {
+/* ---------- 991px : tablet ---------- */
+@media (max-width: 991px) {
+  .nav .container .logo-container a { font-size: 16px; }
+  .nav .container .logo-container { min-width: 100px; }
+
+  /* Calculator button hides — it's in the mobile menu */
   .nav .container .links-container .calculator-container {
     display: none;
   }
 
-  .nav .container .logo-container a {
-    font-size: 15px;
+  .nav .container .links-container .icons-container .icon {
+    padding: 16px 10px;
+    margin: 0;
+  }
+  .nav .container .links-container .icons-container .icon .item .material-symbols-outlined {
+    font-size: 20px;
   }
 
+  /* Panels anchored to viewport, not the icon */
+  .nav .dropdown-panel {
+    top: calc(100% + 4px);
+  }
+  .nav .search-panel,
+  .nav .cart-panel {
+    right: 0;
+    left: auto;
+    min-width: 320px;
+  }
+  .nav .search-panel { right: 0; }
+}
+
+/* ---------- 767px : phones ---------- */
+@media (max-width: 767px) {
+  .nav .container {
+    padding: 0 14px;
+    align-items: center;
+  }
+
+  .nav .container .logo-container a { font-size: 15px; }
+  .nav .container .logo-container { min-width: 90px; }
+
+  /* Icon row: smaller hit area, tighter spacing */
+  .nav .container .links-container .icons-container .icon {
+    padding: 14px 8px;
+    margin: 0;
+  }
+  .nav .container .links-container .icons-container .icon .item .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  /* Cart badge stays readable */
+  .nav .container .links-container .icons-container .icon .item .value {
+    top: -4px;
+    right: -6px;
+    font-size: 9px;
+    padding: 1px 5px;
+    min-width: 16px;
+  }
+
+  /* Panels fill the width — no off-screen clipping */
+  .nav .search-panel,
   .nav .cart-panel,
-  .nav .search-panel {
-    left: 0;
-    right: 0;
-    min-width: 0;
+  .nav .mobile-menu-panel {
+    position: fixed !important;
+    left: 8px !important;
+    right: 8px !important;
+    top: 60px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    border-radius: var(--radius-md);
   }
 
-  .nav .search-panel {
-    right: 0;
+  .nav .search-panel .search-container {
+    padding: 12px;
+    gap: 6px;
+  }
+  .nav .search-panel .searchInput {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  .nav .search-panel .search-button {
+    padding: 10px 14px;
+  }
+
+  .nav .cart-panel .head { padding: 14px 16px; }
+  .nav .cart-panel .total { padding: 12px 16px; }
+  .nav .cart-panel .link-items {
+    margin: 12px 16px 16px;
+    gap: 8px;
+  }
+  .nav .cart-panel .link-items .btn {
+    padding: 11px 0;
+    font-size: 10px;
+  }
+
+  /* Share grid — full-width 2 cols */
+  .nav .share-panel.is-open {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nav .share-panel a,
+  .nav .share-panel button {
+    padding: 14px 10px;
+    font-size: 10px;
+  }
+
+  /* Mobile menu items a touch taller for thumb reach */
+  .nav .mobile-menu-panel a {
+    padding: 14px 14px;
+    font-size: 12px;
   }
 }
 
-@media (max-width: 400px) {
-  .nav .container .logo-container a {
-    font-size: 14px;
-  }
+/* ---------- 480px : small phones ---------- */
+@media (max-width: 480px) {
+  .nav .container { padding: 0 10px; }
+  .nav .container .logo-container a { font-size: 14px; }
+  .nav .container .logo-container { min-width: 70px; }
 
   .nav .container .links-container .icons-container .icon {
-    padding: 20px 12px;
+    padding: 12px 6px;
+  }
+  .nav .container .links-container .icons-container .icon .item .material-symbols-outlined {
+    font-size: 18px;
   }
 
+  /* Cart panel links stack vertically on the narrowest screens */
   .nav .cart-panel .link-items {
     display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
-
   .nav .cart-panel .link-items .btn {
     width: 100%;
-    margin-bottom: 6px;
+    padding: 12px 0;
   }
-}
 
+  .nav .search-panel,
+  .nav .cart-panel,
+  .nav .mobile-menu-panel {
+    left: 6px !important;
+    right: 6px !important;
+  }
 
-/* ==========================================================================
-   SEARCH RESULTS DROPDOWN
-   ========================================================================== */
+  .nav .search-panel .searchInput {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .nav .search-panel .search-button {
+    padding: 9px 12px;
+  }
 
-.nav .search-panel .results {
-  list-style: none;
-  margin: 0;
-  padding: 6px 0;
-  border-top: 1px solid var(--color-gray-border);
-  max-height: 360px;
-  overflow-y: auto;
-}
-
-.nav .search-panel .results::-webkit-scrollbar {
-  width: 6px;
-}
-.nav .search-panel .results::-webkit-scrollbar-thumb {
-  background: var(--color-gray-border);
-  border-radius: 3px;
-}
-
-.nav .search-panel .results li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-dark);
-  cursor: pointer;
-  transition: background 150ms, color 150ms, padding-left 150ms;
-  border-bottom: 1px solid var(--color-gray-light);
-}
-.nav .search-panel .results li:last-child {
-  border-bottom: none;
-}
-
-.nav .search-panel .results li.active {
-  background: var(--color-primary-light);
-  color: var(--color-primary);
-  padding-left: 20px;
-}
-.nav .search-panel .results li.active .result-arrow {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.nav .search-panel .results li > .material-symbols-outlined:first-child {
-  font-size: 18px;
-  width: 30px;
-  height: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-gray-light);
-  border-radius: 8px;
-  color: var(--color-primary);
-  flex-shrink: 0;
-  transition: background 150ms, color 150ms;
-}
-.nav .search-panel .results li.active > .material-symbols-outlined:first-child {
-  background: var(--color-accent);
-  color: var(--color-dark);
-}
-
-.nav .search-panel .results li .result-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-  flex: 1;
-}
-.nav .search-panel .results li .result-label {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: inherit;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.nav .search-panel .results li .result-path {
-  margin: 0;
-  font-size: 10px;
-  font-family: ui-monospace, monospace;
-  color: var(--color-gray-mid);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.nav .search-panel .results li .result-arrow {
-  font-size: 16px;
-  color: var(--color-primary);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 150ms, transform 150ms;
-}
-
-.nav .search-panel .results li.no-results {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 20px 16px;
-  font-size: 12px;
-  color: var(--color-gray-mid);
-  cursor: default;
-  background: transparent;
-}
-.nav .search-panel .results li.no-results:hover {
-  background: transparent;
-  padding-left: 16px;
-}
-.nav .search-panel .results li.no-results .material-symbols-outlined {
-  font-size: 18px;
+  .nav .mobile-menu-panel a {
+    padding: 12px 12px;
+    font-size: 11px;
+  }
 }

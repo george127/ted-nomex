@@ -847,3 +847,12 @@
   .team-card-body { padding: 20px; }
   .team-card-name { font-size: 16px; }
 }
+
+
+/* Overflow guard — added by fix-overflow.ps1 */
+@media (max-width: 991px) {
+  .about-page .banner-container {
+    padding: 48px 24px;
+    grid-template-columns: 1fr;
+  }
+}

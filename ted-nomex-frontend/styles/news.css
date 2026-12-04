@@ -953,3 +953,18 @@
   .news-hero .hero-title { font-size: 28px; }
   .news-detail-card { padding: 20px; }
 }
+/* ==========================================================================
+   News min-width guard — added by cleanup-and-probe.ps1
+   ========================================================================== */
+.news-featured > *,
+.news-card > *,
+.news-detail-main,
+.news-detail-sidebar,
+.news-prose {
+  min-width: 0;
+}
+.news-prose pre,
+.news-prose code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

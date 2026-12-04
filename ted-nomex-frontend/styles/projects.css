@@ -473,14 +473,7 @@
   background: linear-gradient(180deg, rgba(9,28,19,0.15) 0%, transparent 35%, rgba(9,28,19,0.55) 100%);
 }
 .gallery-tile:hover .tile-image {
-  position: relative;
-  height: 240px;
-  background-color: var(--color-primary-light);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  overflow: hidden;
-  transition: transform 500ms ease;
+  transform: scale(1.04);
 }
 .tile-cat {
   position: absolute;

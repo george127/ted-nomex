@@ -449,37 +449,56 @@
     transform: translateY(0) scale(1);
   }
 }
-
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE — desktop → laptop → tablet → phone
    ========================================================================== */
-@media (max-width: 991px) {
-  .header .link-container:nth-of-type(1) {
-    display: none;
-  }
+/* ==========================================================================
+   RESPONSIVE OVERRIDE — v2 (appended, wins by cascade order)
+   ========================================================================== */
 
-  .header .Contact {
-    display: block;
-  }
-
-  .header .Contact p {
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-  }
+/* ---------- 1199px : laptop ---------- */
+@media (max-width: 1199px) {
+  .header { padding: 12px 0; }
+  .header .container { gap: 16px; }
+  .header .link-container { gap: 14px; }
+  .header .link-container p { font-size: 10px; gap: 8px; }
+  .header .link-container p span { font-size: 15px; }
 }
 
+/* ---------- 991px : tablet ---------- */
+@media (max-width: 991px) {
+  .header { padding: 10px 0; }
+  .header .link-container:nth-of-type(1) { display: none; }
+  .header .Contact { display: block; }
+  .header .Contact p { font-size: 10px; gap: 8px; }
+  .header .Contact p span { font-size: 15px; }
+  .header .popUp { padding: 7px 14px; font-size: 10px; }
+  .header .avatar-circle { width: 32px; height: 32px; font-size: 12px; }
+  .header .social-media { gap: 4px; }
+  .header .social-media a { padding: 5px 8px; font-size: 11px; }
+}
+
+/* ---------- 767px : phones — sign-in MUST stay visible ---------- */
+
+
+/* ---------- 480px : small phones ---------- */
 @media (max-width: 480px) {
-  .header .social-media {
-    display: none;
-  }
-
+  .header { padding: 8px 0; }
+  .header .container { gap: 8px !important; }
   .header .popUp {
-    padding: 6px 12px;
-    font-size: 10px;
+    padding: 6px 10px !important;
+    font-size: 9px !important;
   }
-
+  .header .popUp span { font-size: 13px !important; }
+  .header .avatar-circle {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 11px !important;
+  }
   .header .account-trigger .dropdown {
-    min-width: 220px;
-    right: -10px;
+    top: 54px !important;
+    left: 8px !important;
+    right: 8px !important;
   }
 }

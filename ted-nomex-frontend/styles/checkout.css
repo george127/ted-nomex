@@ -539,3 +539,11 @@
     padding: 5px 10px;
   }
 }
+
+
+/* Overflow guard — added by fix-overflow.ps1 */
+@media (max-width: 991px) {
+  .checkout-summary,
+  .checkout-form,
+  .checkout-summary-card { min-width: 0; }
+}
